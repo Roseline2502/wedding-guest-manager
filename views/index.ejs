@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion des invités</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body class="bg-room">
+    <div class="page-wrap">
+        <h1>🎉 Gestion des invités</h1>
+
+        <form method="POST" action="/generate" class="guest-form">
+            <input type="text" name="fullname" placeholder="Nom complet" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <button type="submit">Créer billet + QR</button>
+        </form>
+
+        <table border="1" class="guest-table">
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>QR</th>
+                <th>Lien</th>
+            </tr>
+
+            <% guests.forEach(g=> { %>
+                <tr>
+                    <td>
+                        <%= g.fullname %>
+                    </td>
+                    <td>
+                        <%= g.email %>
+                    </td>
+
+                    <td>
+                        <span class="status-badge status-<%= g.status %>">
+                            <%= g.status %>
+                        </span>
+                    </td>
+
+                    <td style="text-align:center;">
+                        <% if (g.qr_code) { %>
+                            <img src="/qr/<%= g.qr_code %>.png" width="110" alt="QR">
+                            <div style="margin-top:6px;">
+                                <a href="/qr/<%= g.qr_code %>.png" target="_blank">Ouvrir</a> |
+                                <a href="/qr/<%= g.qr_code %>.png" download>Télécharger</a>
+                            </div>
+                            <% } %>
+                    </td>
+
+                    <td>
+                        <% if (g.qr_code) { %>
+                            <a href="/confirm?id=<%= g.qr_code %>" target="_blank">
+                                /confirm?id=<%= g.qr_code %>
+                            </a>
+                            <% } %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </div>
+</body>
+
+</html>

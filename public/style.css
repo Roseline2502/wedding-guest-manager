@@ -1,0 +1,121 @@
+/* Fond de la page admin */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("/images/salle.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+}
+
+/* Conteneur pour garder le texte lisible */
+.page-wrap {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.65);
+    /* voile blanc */
+}
+
+/* Style table (optionnel mais conseillé) */
+table {
+    width: 100%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+th,
+td {
+    padding: 10px;
+}
+
+/* Fond uniquement pour la page "Gestion des invités" */
+.bg-room {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("/image/salle.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+}
+
+/* Voile pour lire le contenu par-dessus la photo */
+.page-wrap {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.70);
+}
+
+/* Optionnel : rendre le tableau plus "pro" */
+table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+th,
+td {
+    padding: 10px;
+}
+
+.guest-form {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.guest-form input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 220px;
+}
+
+.guest-form button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.guest-table {
+    width: 100%;
+    max-width: 1050px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.guest-table th,
+.guest-table td {
+    padding: 10px;
+}
+
+/* Badges status */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eee;
+}
+
+/* Si tu utilises : pending, accepted, declined, manual */
+.status-pending {
+    background: #fff3cd;
+}
+
+.status-accepted {
+    background: #d1e7dd;
+}
+
+.status-declined {
+    background: #f8d7da;
+}
+
+.status-manual {
+    background: #cfe2ff;
+}

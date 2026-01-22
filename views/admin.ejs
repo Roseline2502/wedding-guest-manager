@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Wedding Guest Manager</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <div class="page-wrap">
+        <h1>🛠 Tableau de bord administrateur</h1>
+
+        <table border="1">
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Statut</th>
+                <th>QR</th>
+                <th>Lien</th>
+                <th>Actions</th>
+            </tr>
+
+            <% guests.forEach(g=> { %>
+                <tr>
+                    <td>
+                        <%= g.fullname %>
+                    </td>
+                    <td>
+                        <%= g.email %>
+                    </td>
+                    <td>
+                        <%= g.status %>
+                    </td>
+
+                    <td style="text-align:center;">
+                        <% if (g.qr_code) { %>
+                            <img src="/qr/<%= g.qr_code %>.png" alt="QR" width="110">
+                            <div style="margin-top:6px;">
+                                <a href="/qr/<%= g.qr_code %>.png" target="_blank">Ouvrir</a> |
+                                <a href="/qr/<%= g.qr_code %>.png" download>Télécharger</a>
+                            </div>
+                            <% } %>
+                    </td>
+
+                    <td>
+                        <% if (g.qr_code) { %>
+                            <a href="/confirm?id=<%= g.qr_code %>" target="_blank">
+                                /confirm?id=<%= g.qr_code %>
+                            </a>
+                            <% } %>
+                    </td>
+
+                    <td>
+                        <% if (g.status==="pending" ) { %>
+                            <form method="POST" action="/confirm">
+                                <input type="hidden" name="id" value="<%= g.qr_code %>">
+                                <button name="response" value="manual">Confirmer manuellement</button>
+                            </form>
+                            <% } else { %>
+                                —
+                                <% } %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+    </div>
+</body>
+
+</html>

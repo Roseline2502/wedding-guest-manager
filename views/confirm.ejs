@@ -1,0 +1,14 @@
+<h2>Bonjour <%= guest.fullname %> 🎊</h2>
+<p>Souhaitez-vous confirmer votre présence au mariage ?</p>
+
+<form method="POST" action="/confirm">
+    <input type="hidden" name="id" value="<%= guest.qr_code %>">
+
+    <button type="submit" name="response" value="accepted">
+        ✅ Oui, je serai présent(e)
+    </button>
+
+    <button type="submit" name="response" value="declined">
+        ❌ Non, je ne pourrai pas venir
+    </button>
+</form>
